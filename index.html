@@ -6,72 +6,189 @@
     <title>Developer Portfolio | Apps, Games & Web</title>
     <link rel="icon" type="image/jpeg" href="hero-bg.jpg">
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             margin: 0;
             padding: 0;
             background-color: #0f172a;
             color: #f8fafc;
+            line-height: 1.5;
         }
+
         header {
-    text-align: center;
-    padding: 90px 20px;
-    background: #0f172a url('hero-bg.jpg') no-repeat center center;
-    background-size: cover;
-    border-bottom: 1px solid #334155;
-}
-       h1 { 
-            color: #38bdf8; 
-            margin-bottom: 10px; 
-            font-size: 2.2rem; 
+            text-align: center;
+            padding: 70px 20px;
+            background: #0f172a url('hero-bg.jpg') no-repeat center center;
+            background-size: cover;
+            border-bottom: 1px solid #334155;
+        }
+
+        h1 {
+            color: #38bdf8;
+            margin-bottom: 10px;
+            font-size: 2.2rem;
             text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.9), 0 0 20px rgba(0, 0, 0, 0.9);
         }
-        p.subtitle { 
-            color: #ffffff; 
-            font-size: 1.2rem; 
-            margin-top: 0; 
+
+        p.subtitle {
+            color: #ffffff;
+            font-size: 1.15rem;
+            margin: 0 auto;
+            max-width: 720px;
             text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.9), 0 0 10px rgba(0, 0, 0, 0.9);
         }
-        .container {
-            max-width: 900px;
-            margin: 40px auto;
+
+        .layout-wrapper {
+            max-width: 1280px;
+            margin: 35px auto;
             padding: 0 20px;
+            display: grid;
+            grid-template-columns: 230px minmax(0, 1fr) 280px;
+            gap: 24px;
+            align-items: start;
         }
-        
+
+        .sidebar,
+        .right-panel,
         .card {
             background-color: #1e293b;
             border-radius: 12px;
-            padding: 25px;
-            margin-bottom: 30px;
             border: 1px solid #334155;
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+        }
+
+        .sidebar,
+        .right-panel {
+            padding: 20px;
+            position: sticky;
+            top: 20px;
+        }
+
+        .sidebar h2,
+        .right-panel h2 {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #38bdf8;
+            margin-top: 0;
+            margin-bottom: 14px;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 8px;
+        }
+
+        .filter-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            width: 100%;
+            text-align: left;
+            background-color: #0f172a;
+            color: #e2e8f0;
+            border: 1px solid #334155;
+            padding: 9px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background-color: #38bdf8;
+            color: #0f172a;
+            border-color: #38bdf8;
+            font-weight: bold;
+        }
+
+        .sidebar-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .sidebar-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 0.92rem;
+            padding: 6px 8px;
+            border-radius: 6px;
+            display: block;
+        }
+
+        .sidebar-links a:hover {
+            background-color: #0f172a;
+            color: #38bdf8;
+        }
+
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .card {
+            padding: 25px;
             display: flex;
             flex-direction: column;
             gap: 15px;
         }
 
+        .card.hidden {
+            display: none;
+        }
+
         .card-content {
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             gap: 20px;
             flex-wrap: wrap;
         }
 
         .card-text {
             flex: 1;
-            min-width: 250px;
+            min-width: 240px;
         }
 
         .app-icon {
-            width: 100px;
-            height: 100px;
+            width: 96px;
+            height: 96px;
             border-radius: 20px;
             object-fit: cover;
             border: 2px solid #38bdf8;
             box-shadow: 0 4px 10px rgba(56, 189, 248, 0.2);
+            flex-shrink: 0;
         }
 
-        .card h2 { color: #38bdf8; margin-top: 0; margin-bottom: 10px; }
+        .card h2 {
+            color: #38bdf8;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .card ul {
+            margin: 8px 0;
+            padding-left: 20px;
+            color: #e2e8f0;
+        }
+
+        .card li {
+            margin-bottom: 4px;
+        }
+
         .tag {
             display: inline-block;
             background-color: #0284c7;
@@ -82,25 +199,117 @@
             font-weight: bold;
             align-self: flex-start;
         }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
         .btn {
             display: inline-block;
             background-color: #38bdf8;
             color: #0f172a;
-            padding: 10px 20px;
+            padding: 10px 18px;
             border-radius: 8px;
             text-decoration: none;
             font-weight: bold;
-            margin-top: 10px;
             text-align: center;
             width: fit-content;
+            transition: background-color 0.2s ease, color 0.2s ease;
         }
-        .btn:hover { background-color: #0284c7; color: white; }
-        
+
+        .btn:hover {
+            background-color: #0284c7;
+            color: white;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid #38bdf8;
+            color: #38bdf8;
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(56, 189, 248, 0.12);
+            color: #7dd3fc;
+        }
+
+        .summary-box {
+            background-color: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 14px;
+        }
+
+        .summary-box strong {
+            display: block;
+            color: #f8fafc;
+            font-size: 0.92rem;
+            margin-bottom: 4px;
+        }
+
+        .summary-box span {
+            color: #94a3b8;
+            font-size: 0.86rem;
+        }
+
+        .right-contact {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid #334155;
+            font-size: 0.88rem;
+            color: #cbd5e1;
+        }
+
+        .right-contact a {
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+        .right-contact a:hover {
+            text-decoration: underline;
+        }
+
         footer {
             text-align: center;
-            padding: 30px;
+            padding: 28px 20px;
             color: #64748b;
             border-top: 1px solid #334155;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 1024px) {
+            .layout-wrapper {
+                grid-template-columns: 210px minmax(0, 1fr);
+            }
+
+            .right-panel {
+                grid-column: 1 / -1;
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .layout-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar,
+            .right-panel {
+                position: static;
+            }
+
+            .filter-list {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+
+            .filter-btn {
+                width: auto;
+            }
         }
     </style>
 </head>
@@ -108,56 +317,154 @@
 
     <header>
         <h1>Android, Game & Web Developer</h1>
-        <p class="subtitle">Izrada mobilnih aplikacija, 2D/3D igrica i web stranica</p>
+        <p class="subtitle">Izrada mobilnih aplikacija, 2D/3D igrica, alata za organizaciju ideja i web stranica</p>
     </header>
 
-    <div class="container">
-        
-        <!-- Sekcija za FindMyCar -->
-        <div class="card">
-            <span class="tag">Android App</span>
-            <div class="card-content">
-                <img src="fmc-logo.png" alt="FindMyCar Logo" class="app-icon">
-                <div class="card-text">
-                    <h2>FindMyCar (FMC)</h2>
-                    <p>Jednostavna i pouzdana offline aplikacija koja vam pomaže da lako pronađete gdje ste parkirali svoj automobil. Radi bez potrebe za stalnom internet konekcijom, čuva vašu lokaciju i vodi vas nazad do vozila.</p>
-                    <p><strong>Status:</strong> Trenutno u zatvorenom testiranju na Google Play-u (Uskoro javno dostupno!)</p>
-                    <ul>
-                        <li>Offline rad i brza lokacija</li>
-                        <li>Jednostavan i pregledan interfejs</li>
-                        <li>Zaštita privatnosti (podaci ostaju na uređaju)</li>
-                    </ul>
-                    <a href="privacy.html" class="btn" style="background-color: transparent; border: 1px solid #38bdf8; color: #38bdf8;">Privacy Policy</a>
-                </div>
-            </div>
-        </div>
+    <div class="layout-wrapper">
 
-        <!-- Sekcija za Puzzle Game -->
-        <div class="card">
-            <span class="tag">U izradi</span>
-            <h2>Match-3 Puzzle Game</h2>
-            <p>Zanimljiva i izazovna puzzle igrica sa naprednom mehanikom i vizuelnim efektima. Trenutno u fazi aktivnog razvoja u Godot engine-u!</p>
-            <p><em>Uskoro više informacija i prvi screenshotovi...</em></p>
-        </div>
-
-        <!-- Web Development Services -->
-        <div class="card">
-            <span class="tag">Web Development</span>
-            <h2>Izrada Web Stranica & Usluge</h2>
-            <p>Nudim izradu modernih, brzih i responzivnih web stranica prilagođenih za sve uređaje (računare, tablete i mobitele). Bilo da vam treba prezentacijska stranica za obrt, firmu ili lični projekat.</p>
-            <ul>
-                <li>Moderan i prilagođen dizajn</li>
-                <li>Optimizacija za mobilne uređaje</li>
-                <li>Povezivanje sa društvenim mrežama i kontakt formom</li>
+        <!-- Lijeva kolona: Izbornik i kategorije -->
+        <aside class="sidebar">
+            <h2>Kategorije</h2>
+            <ul class="filter-list">
+                <li><button type="button" class="filter-btn active" data-filter="all">Sve (4)</button></li>
+                <li><button type="button" class="filter-btn" data-filter="apps">Aplikacije (2)</button></li>
+                <li><button type="button" class="filter-btn" data-filter="games">Igre (1)</button></li>
+                <li><button type="button" class="filter-btn" data-filter="web">Web & Usluge (1)</button></li>
             </ul>
-            <a href="mailto:pehlic100287@gmail.com" class="btn">Zatraži ponudu / Kontakt</a>
-        </div>
+
+            <h2>Brzi linkovi</h2>
+            <ul class="sidebar-links">
+                <li><a href="#fmc-card">FindMyCar (FMC)</a></li>
+                <li><a href="#moje-ideje-card">Moje Ideje</a></li>
+                <li><a href="#match3-card">Match-3 Puzzle Game</a></li>
+                <li><a href="#web-card">Web Stranice & Kontakt</a></li>
+                <li><a href="privacy.html">Privacy Policy</a></li>
+            </ul>
+        </aside>
+
+        <!-- Srednja kolona: Glavni sadržaj -->
+        <main class="main-content">
+
+            <!-- Sekcija za FindMyCar -->
+            <article id="fmc-card" class="card" data-category="apps">
+                <span class="tag">Android App • Objavljeno</span>
+                <div class="card-content">
+                    <img src="fmc-logo.png" alt="FindMyCar Logo" class="app-icon">
+                    <div class="card-text">
+                        <h2>FindMyCar (FMC)</h2>
+                        <p>Jednostavna i pouzdana aplikacija koja vam pomaže da lako pronađete gdje ste parkirali svoj automobil, sačuva lokaciju i vodi vas nazad do vozila.</p>
+                        <p><strong>Status:</strong> Objavljeno na Google Playu uz podršku za više jezika.</p>
+                        <ul>
+                            <li>Brzo spremanje i pronalaženje lokacije vozila</li>
+                            <li>Višejezični interfejs i pregledan prikaz</li>
+                            <li>Fokus na privatnost i praktičan rad</li>
+                        </ul>
+                        <div class="btn-group">
+                            <a href="https://play.google.com/store/apps/details?id=com.jasmin.findmycar" target="_blank" rel="noopener noreferrer" class="btn">Preuzmi na Google Play</a>
+                            <a href="privacy.html" class="btn btn-outline">Privacy Policy</a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Sekcija za Moje Ideje -->
+            <article id="moje-ideje-card" class="card" data-category="apps">
+                <span class="tag">Android Utility</span>
+                <h2>Moje Ideje</h2>
+                <p>Prilagođena Android aplikacija napravljena u Kotlinu sa lokalnom SQLite bazom za pregledno čuvanje i praćenje ideja za nove aplikacije, igre, audio alate i projekte 3D printanja.</p>
+                <ul>
+                    <li>Organizacija projekata i zadataka po stavkama</li>
+                    <li>Lokalno čuvanje podataka bez nepotrebnih komplikacija</li>
+                    <li>Brzo bilježenje novih ideja čim naiđu</li>
+                </ul>
+            </article>
+
+            <!-- Sekcija za Puzzle Game -->
+            <article id="match3-card" class="card" data-category="games">
+                <span class="tag">U izradi • Godot</span>
+                <h2>Match-3 Puzzle Game</h2>
+                <p>Puzzle igrica u aktivnom razvoju u <strong>Godot</strong> engine-u sa specijalnim kombinacijama, efektima i planiranim postepenim širenjem broja nivoa kroz ažuriranja.</p>
+                <ul>
+                    <li>Razvoj u Godot engine-u sa fokusom na animacije i efekte</li>
+                    <li>Specijalne pločice, kombinacije i progresivna težina</li>
+                    <li>Postepeno dodavanje novih nivoa nakon početnog izdanja</li>
+                </ul>
+            </article>
+
+            <!-- Web Development Services -->
+            <article id="web-card" class="card" data-category="web">
+                <span class="tag">Web Development</span>
+                <h2>Izrada Web Stranica & Usluge</h2>
+                <p>Izrada modernih, brzih i responzivnih web stranica prilagođenih za računare, tablete i mobitele — za manje projekte, prezentacije i prilagođena web rješenja.</p>
+                <ul>
+                    <li>Prilagođen i pregledan dizajn</li>
+                    <li>Optimizacija za mobilne i desktop ekrane</li>
+                    <li>Direktan kontakt i dogovor oko sadržaja</li>
+                </ul>
+                <div class="btn-group">
+                    <a href="mailto:pehlic100287@gmail.com" class="btn">Zatraži ponudu / Kontakt</a>
+                </div>
+            </article>
+
+        </main>
+
+        <!-- Desna kolona: Kratak sažetak i status -->
+        <aside class="right-panel">
+            <h2>Pregled & Fokus</h2>
+
+            <div class="summary-box">
+                <strong>Google Play</strong>
+                <span>FindMyCar je objavljen; u planu su nove aplikacije i igre.</span>
+            </div>
+
+            <div class="summary-box">
+                <strong>Igre & Alati</strong>
+                <span>Aktivan rad na Match-3 igri u Godotu i praćenje ideja u Moje Ideje.</span>
+            </div>
+
+            <div class="summary-box">
+                <strong>Novi projekti</strong>
+                <span>U planu su i dodatni alati (uključujući audio/radio koncepte i 3D print).</span>
+            </div>
+
+            <div class="right-contact">
+                <div><strong>Email:</strong></div>
+                <a href="mailto:pehlic100287@gmail.com">pehlic100287@gmail.com</a>
+            </div>
+        </aside>
 
     </div>
 
     <footer>
         <p>&copy; 2026 Sva prava zadržana. Kontakt email: pehlic100287@gmail.com</p>
     </footer>
+
+    <script>
+        (function () {
+            const buttons = document.querySelectorAll('.filter-btn');
+            const cards = document.querySelectorAll('.main-content .card');
+
+            buttons.forEach(function (button) {
+                button.addEventListener('click', function () {
+                    const filter = button.getAttribute('data-filter');
+
+                    buttons.forEach(function (btn) {
+                        btn.classList.remove('active');
+                    });
+                    button.classList.add('active');
+
+                    cards.forEach(function (card) {
+                        const category = card.getAttribute('data-category');
+                        if (filter === 'all' || category === filter) {
+                            card.classList.remove('hidden');
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+        })();
+    </script>
 
 </body>
 </html>
